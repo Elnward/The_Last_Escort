@@ -1,0 +1,20 @@
+'use strict';
+// ===== Steuerung als verwittertes Wandbild hinter dem Startpunkt, fest mit der Welt verbunden =====
+const WB={x:18,w:452,h:152};let wandC={};
+function taste(g,x,y,s){const w=Math.max(13,s.length*5+7);x=Math.round(x-w/2);g.fillStyle='#e8dcc0';g.fillRect(x,y,w,1);g.fillRect(x,y+11,w,2);g.fillRect(x,y,1,12);g.fillRect(x+w-1,y,1,12);text(g,s,x+w/2+.5,y+2,'#e8dcc0',{al:'c',sh:''});return w}
+function maus(g,x,y,r){x=Math.round(x-5);g.fillStyle='#e8dcc0';g.fillRect(x+1,y-1,9,1);g.fillRect(x,y,1,12);g.fillRect(x+10,y,1,12);g.fillRect(x+1,y+12,9,1);g.fillRect(x+5,y,1,5);g.fillRect(x,y+5,11,1);g.fillStyle='#d8663a';g.fillRect(x+(r?6:1),y,4,5)}
+// Figur in drei Kreidetöne auf Putz übersetzen
+function fresko(fn,w=112,h=92){const[c,g]=mk(w,h);fn(g,w/2,h-14);const d=g.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4){if(a[i+3]<90){a[i+3]=0;continue}const l=a[i]*.35+a[i+1]*.45+a[i+2]*.2,t=l<40?[44,26,28]:l<82?[128,84,66]:l<140?[190,150,112]:[236,222,192];[a[i],a[i+1],a[i+2]]=t;a[i+3]=l<40?170:235}g.putImageData(d,0,0);return c}
+function wandbild(o){if(wandC[o])return wandC[o];const{w,h}=WB,[c,g]=mk(w,h),kante=x=>7+hash(x>>4,5)*7+(x<14||x>w-20?16:0)+(hash(x>>5,8)<.22?9:0)|0;
+ for(let r=0;r<h/8;r++)for(let q=-1;q<w/16;q++){const x=q*16+(r%2?8:0),y=r*8,z=hash(q+40,r+3);if(y<kante(x+8))continue;g.fillStyle=['#3a2a2e','#403034','#35272c','#453236'][z*4|0];g.fillRect(x,y,15,7);g.fillStyle='#4e3a3c';g.fillRect(x,y,15,1);g.fillStyle='#22171c';g.fillRect(x,y+7,16,1);g.fillRect(x+15,y,1,8)}
+ // Putzfläche, auf die gemalt wurde
+ const[pc,pg]=mk(w,h);pg.fillStyle='#5a3f3c';pg.fillRect(14,24,w-28,78);pg.fillStyle='#64474200'.slice(0,7);for(let i=0;i<90;i++)pg.fillRect(14+hash(i,1)*(w-50),24+hash(i,2)*76,6+hash(i,3)*26,1);pg.fillStyle='#c8a878';pg.fillRect(18,27,w-36,1);pg.fillRect(18,98,w-36,1);
+ const R='ritter_'+o,fig=(tag,i,arm,af,ex)=>fresko((g,x,y)=>{const f=frameOf(R,tag,i),a=SPR[R].anc[f];if(ex)ex(g,x,y);spr(g,R,f,x,y);if(arm)spr(g,'arm_'+o+'_'+arm,af,x+a[0],y-a[1])});
+ const Z=[['MOVE',fig('run',1,'leicht',6),x=>{taste(pg,x-9,74,'A');taste(pg,x+9,74,'D')}],['JUMP',fig('jump',0,'leicht',7),x=>taste(pg,x,74,'W')],['SHOOT',fig('idle',0,'nagler',6,(g,x,y)=>{g.fillStyle='#fff';for(let i=0;i<3;i++)g.fillRect(x+38+i*6,y-31,4,2)}),x=>{maus(pg,x-10,75,0);taste(pg,x+8,74,'J')}],['STRIKE',fig('melee',1,'saege',3),x=>{maus(pg,x-10,75,1);taste(pg,x+8,74,'K')}],
+  ['SEER WAITS',fresko((g,x,y)=>spr(g,'seherin',frameOf('seherin','halt',0),x,y)),x=>taste(pg,x,74,'Q')],['LEVER',fresko((g,x,y)=>spr(g,'hebel',0,x,y)),x=>taste(pg,x,74,'E')],['HEAL',fresko((g,x,y)=>g.drawImage(IMG.serum,3,0,10,24,x-8,y-42,17,40)),x=>taste(pg,x,74,'F')],['COMBOS',fig('slam',0,'blitz',5),x=>taste(pg,x,74,'1-4')]];
+ const cw=(w-36)/Z.length;Z.forEach(([n,im,t],i)=>{const x=Math.round(18+cw*(i+.5));pg.save();pg.beginPath();pg.rect(x-cw/2+(n==='COMBOS'?-6:1),12,cw+(n==='STRIKE'?14:n==='COMBOS'?12:-2),60);pg.clip();pg.drawImage(im,x-56-(n==='SHOOT'?7:n==='STRIKE'?13:n==='COMBOS'?12:0),71-92+14);pg.restore();t(x);text(pg,n,x,89,'#d8b88a',{al:'c',sh:''});if(i){pg.fillStyle='#7a5a4c';pg.fillRect(Math.round(18+cw*i),32,1,60)}});
+ // Abgeplatzter Putz und Rinnsale
+ pg.globalCompositeOperation='destination-out';for(let i=0;i<420;i++)pg.fillRect(hash(i,21)*w|0,20+hash(i,22)*84|0,1+(hash(i,23)*2|0),1);for(let i=0;i<w;i+=3){const u=hash(i,31)*5|0,v=hash(i,32)*5|0;pg.fillRect(i,22,3,u);pg.fillRect(i,102-v,3,v+2)}for(let i=0;i<78;i+=3){pg.fillRect(12,24+i,3+hash(i,41)*6|0,3);pg.fillRect(w-14-(hash(i,42)*6|0),24+i,10,3)}
+ g.drawImage(pc,0,0);for(let i=0;i<16;i++){g.fillStyle=i%3?'rgba(20,10,14,.35)':'rgba(110,14,22,.4)';g.fillRect(hash(i,51)*w|0,100,1+(i%2),6+hash(i,52)*34|0)}
+ const s=g.createLinearGradient(0,96,0,h);s.addColorStop(0,'rgba(14,8,12,0)');s.addColorStop(1,'rgba(14,8,12,.65)');g.globalCompositeOperation='source-atop';g.fillStyle=s;g.fillRect(0,96,w,h-96);return wandC[o]=c}
+function drawWand(g,cx,cy){const x=WB.x-cx;if(x>VW||x+WB.w<0||!G.level.wandY)return;const y=G.level.wandY-WB.h-cy;g.drawImage(wandbild(G.ord),x,y);for(const q of[70,225,380])light(WB.x+q,G.level.wandY-100,100,'#ffb870',.62)}
