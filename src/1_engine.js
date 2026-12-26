@@ -22,21 +22,21 @@ function textImg(s,col,sh){const key=s+col+sh;if(TX[key])return TX[key];let w=0;
 function text(g,s,x,y,col='#e6dcc6',o={}){s=String(s);const im=textImg(s,col,o.sh===undefined?'#0a0710':o.sh),z=o.z||1;let dx=x;if(o.al==='c')dx=x-im.width*z/2;if(o.al==='r')dx=x-im.width*z;g.globalAlpha=o.a===undefined?1:o.a;g.drawImage(im,Math.round(dx),Math.round(y),im.width*z,im.height*z);g.globalAlpha=1;return im.width*z}
 function wrap(s,n){const o=[];let l='';for(const w of s.split(' ')){if((l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}o.push(l);return o}
 // --- Eingabe ---
-const K={},KP={},mouse={x:240,y:135,l:0,r:0,t:-9,lp:0,rp:0,wheel:0};let aimMouse=false;
+const K={},KP={},mouse={x:240,y:135,l:0,r:0,t:-9,lp:0,rp:0,wheel:0};let aimMouse=false,finger=false,zielZug=null,layoutTouch=null;const tt=(a,b)=>TOUCH?b:a; // tt: Text für Tastatur oder Handy
 const MAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'jump',ArrowUp:'jump',Space:'jump',KeyS:'down',ArrowDown:'down',KeyJ:'fire',KeyK:'melee',KeyE:'use',KeyQ:'halt',KeyF:'heal',Digit1:'k1',Digit2:'k2',Digit3:'k3',Digit4:'k4',Numpad1:'k1',Numpad2:'k2',Numpad3:'k3',Numpad4:'k4',KeyR:'next',Escape:'pause',KeyP:'pause',Enter:'ok',KeyM:'mute',ShiftLeft:'melee',KeyH:'help',KeyX:'swap',KeyC:'combo'};
 addEventListener('keydown',e=>{const k=MAP[e.code];if(!k)return;e.preventDefault();if(!K[k])KP[k]=1;K[k]=1;if(k==='fire')aimMouse=false;SND.init()});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)K[k]=0});
-addEventListener('blur',()=>{for(const k in K)K[k]=0;mouse.l=mouse.r=0;if(window.G&&G.mode==='play')G.mode='pause'});
+addEventListener('blur',()=>{if(TOUCH)return;for(const k in K)K[k]=0;mouse.l=mouse.r=0;if(window.G&&G.mode==='play')G.mode='pause'});
 const mp=e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*VW;mouse.y=(e.clientY-r.top)/r.height*VH};
-addEventListener('mousemove',e=>{mp(e);if(hyp(e.movementX,e.movementY)>2)aimMouse=true});
-addEventListener('mousedown',e=>{mp(e);SND.init();aimMouse=true;if(e.button===0){mouse.l=1;mouse.lp=1}if(e.button===2){mouse.r=1;mouse.rp=1}e.preventDefault()});
+addEventListener('mousemove',e=>{if(finger)return;mp(e);if(hyp(e.movementX,e.movementY)>2)aimMouse=true});
+addEventListener('mousedown',e=>{if(finger)return;mp(e);SND.init();aimMouse=true;if(e.button===0){mouse.l=1;mouse.lp=1}if(e.button===2){mouse.r=1;mouse.rp=1}e.preventDefault()});
 addEventListener('mouseup',e=>{if(e.button===0)mouse.l=0;if(e.button===2)mouse.r=0});
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('wheel',e=>{mouse.wheel=Math.sign(e.deltaY)},{passive:true});
-function fit(){const s=Math.min(innerWidth/VW,innerHeight/VH),z=s>=2?Math.floor(s*2)/2:s;cv.style.width=VW*z+'px';cv.style.height=VH*z+'px'}addEventListener('resize',fit);fit();
+function fit(){if(TOUCH){if(layoutTouch)layoutTouch();return}const s=Math.min(innerWidth/VW,innerHeight/VH),z=s>=2?Math.floor(s*2)/2:s;cv.style.width=VW*z+'px';cv.style.height=VH*z+'px'}addEventListener('resize',fit);fit();
 // --- Ton: vollständig erzeugt, keine Audiodateien ---
 const SND={ac:null,mute:false,last:{},
- init(){if(this.ac){if(this.ac.state==='suspended')this.ac.resume();return}try{this.aufbau(new(window.AudioContext||webkitAudioContext)())}catch(e){this.ac=null}},
+ init(){if(this.ac){if(this.ac.state!=='running')this.ac.resume();return}try{this.aufbau(new(window.AudioContext||webkitAudioContext)())}catch(e){this.ac=null}},
  aufbau(a){this.ac=a;this.out=a.createGain();this.out.gain.value=.55;const cp=a.createDynamicsCompressor();this.out.connect(cp);this.fx=a.createGain();this.fx.gain.value=1.7;this.fx.connect(this.out);cp.connect(a.destination);const b=this.nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   this.mg=a.createGain();this.mg.gain.value=.36;this.mg.connect(this.out);const dl=a.createDelay(1);dl.delayTime.value=.43;const fb=a.createGain();fb.gain.value=.45;this.rv=a.createGain();this.rv.gain.value=.5;this.rv.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(this.mg);this.nt=a.currentTime+.1;this.bar=0},
  noise(t,d,f0,f1,v,type='lowpass',q=1){const a=this.ac,s=a.createBufferSource();s.buffer=this.nb;s.loop=true;const f=a.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);const g=a.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(g);g.connect(this.fx);s.start(t,Math.random());s.stop(t+d+.02)},

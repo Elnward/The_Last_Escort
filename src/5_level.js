@@ -28,16 +28,16 @@ function buildLevel(){
  g(6);barr(41);tx(36,'SEER','I CANNOT CLIMB THAT BARRICADE. SMASH IT.');foe('eiferer',46);foe('eiferer',48);g(12);deko('fass',50);
  up(3);const p1=c;g(12);plat(p1+3,p1+8,4);foe('schuetze',p1+6,4);it('serum',p1+4,4.2);foe('schuetze',p1+10);deko('laterne',p1+1);
  // Zugbrücke
- tx(p1+6,'ORDERS','Q: THE SEER WAITS OR FOLLOWS. YOU MUST BE NEXT TO HER TO PICK HER UP AGAIN. E: PULL LEVERS.');
+ tx(p1+6,'ORDERS',tt('Q: THE SEER WAITS OR FOLLOWS. YOU MUST BE NEXT TO HER TO PICK HER UP AGAIN. E: PULL LEVERS.','WAIT: THE SEER STAYS. STAND NEXT TO HER AND TAP COME TO PICK HER UP. THE USE BUTTON APPEARS AT LEVERS.'));
  {const a=c;const z=pit(7,5,'stachel');z.id='b1';for(let x=a+2;x<=a+4;x++)setT(x,r-2,2);ob('bruecke',a,{id:'b1',c0:a,c1:a+6,r,n:0});g(5);wall(c-2,c-1,1,2);ob('hebel',c-1,{id:'b1',y:Y()-2*T});foe('schuetze',a+10);g(4);
   /* Wall vor dem Hebel ist eine Stufe für die Seherin */ for(let y=1;y<=2;y++){setT(a+10,r-y,0);setT(a+11,r-y,0)}for(let x=a+9;x<=a+11;x++)setT(x,r-3,2);const h=G.objs[G.objs.length-1];h.y=Y()-3*T;h.x=px(a+10.5)}
  g(8);dn(2);
  // erster Hinterhalt
- {const a=c;g(26);tor(a+24,'a1');L.arenas.push({id:'a1',x0:px(a),x1:px(a+24),y:Y(),auto:1,wl:[['eiferer','eiferer','schuetze'],['bombe','eiferer','schuetze','schuetze'],['bombe','bombe','eiferer','eiferer','bollwerk']]});it('nagler',a+10);tx(a+9,'ORDERS','NEW WEAPON. SWITCH WITH R OR THE MOUSE WHEEL. GUARD THE SEER ON BOTH SIDES!');deko('saeule',a+4);deko('stumpf',a+16);deko('kaefig',a+12,{y:Y()-58});plat(a+7,a+11,4);plat(a+15,a+19,4)}
+ {const a=c;g(26);tor(a+24,'a1');L.arenas.push({id:'a1',x0:px(a),x1:px(a+24),y:Y(),auto:1,wl:[['eiferer','eiferer','schuetze'],['bombe','eiferer','schuetze','schuetze'],['bombe','bombe','eiferer','eiferer','bollwerk']]});it('nagler',a+10);tx(a+9,'ORDERS',tt('NEW WEAPON. SWITCH WITH R OR THE MOUSE WHEEL. GUARD THE SEER ON BOTH SIDES!','NEW WEAPON. THE GUN BUTTON SWITCHES. GUARD THE SEER ON BOTH SIDES!'));deko('saeule',a+4);deko('stumpf',a+16);deko('kaefig',a+12,{y:Y()-58});plat(a+7,a+11,4);plat(a+15,a+19,4)}
  g(5);cp(c-1);g(8);
  // Kistenrätsel
  {const a=c;tx(a-4,'SEER','A TRENCH. PUSH SOMETHING INTO IT SO I CAN CROSS.');g(5);kiste(a+2);const z=pit(2,2,'stachel');z.kiste=1;g(8);foe('schuetze',a+13);foe('bollwerk',a+11);tx(a+6,'SEER','A DOOR BEARER! BULLETS BARELY SCRATCH THAT SHIELD. CUT IT DOWN OR GET BEHIND HIM.');sp(a+9,[['eiferer','L',0],['eiferer','L',.8]])}
- it('saege',c-2);tx(c-5,'ORDERS','THE SAWBLADE. MELEE KILLS SCORE THE MOST, AND EXECUTIONS (!) HEAL YOU.');tx(c,'ORDERS','COMBOS ARE ON 1, 2, 3 AND 4. PRESS 2 TO CUT THE LEGS, THEN 2 AGAIN TO TEAR THE STUNNED FOE APART. C SHOWS THEM ALL.');g(5);
+ it('saege',c-2);tx(c-5,'ORDERS','THE SAWBLADE. MELEE KILLS SCORE THE MOST, AND EXECUTIONS (!) HEAL YOU.');tx(c,'ORDERS',tt('COMBOS ARE ON 1, 2, 3 AND 4. PRESS 2 TO CUT THE LEGS, THEN 2 AGAIN TO TEAR THE STUNNED FOE APART. C SHOWS THEM ALL.','COMBOS ARE ON 1, 2, 3 AND 4. PULL THE FIRE STICK INTO 2 TO CUT THE LEGS, THEN AGAIN TO TEAR THE FOE APART.'));g(5);
  sp(c-1,[['eiferer','R',0],['eiferer','R',.4],['eiferer','R',.8],['schuetze','R',1.4]]);
  // Flammen und Ventil
  {const a=c;g(20);tx(a+2,'SEER','FIRE FROM THE PIPES! FIND THE VALVE.');deko('rohr',a+6);deko('rohr',a+10);for(const q of[7,10]){G.zones.push({x0:px(a+q)-8,x1:px(a+q)+8,y:Y(),h:52,k:'flamme',on:true,id:'f1',fl:1})}plat(a+4,a+6,3);plat(a+9,a+13,5);ob('ventil',a+12,{id:'f1',y:Y()-5*T,h:26});foe('schuetze',a+10,5);foe('schuetze',a+17);foe('bombe',a+18)}
@@ -57,7 +57,7 @@ function buildLevel(){
  g(8);cp(c-4);
  // ----- Kapitel 3 -----
  kap('CHAPTER III','THE DROWNED WORKS','dom');
- {const a=c;g(16);tx(a-3,'ORDERS','TURBINES: JUMP AGAIN IN MID-AIR, HOLD TO FLY. PRESS S IN THE AIR FOR A GROUND SLAM.');foe('ei',a+8);foe('ei',a+11);foe('welpe',a+12);foe('welpe',a+13);foe('welpe',a+14);deko('rohr',a+4);deko('wuchs',a+10)
+ {const a=c;g(16);tx(a-3,'ORDERS',tt('TURBINES: JUMP AGAIN IN MID-AIR, HOLD TO FLY. PRESS S IN THE AIR FOR A GROUND SLAM.','TURBINES: HOLD THE LEFT STICK UP TO FLY. PULL IT DOWN IN THE AIR FOR A GROUND SLAM.'));foe('ei',a+8);foe('ei',a+11);foe('welpe',a+12);foe('welpe',a+13);foe('welpe',a+14);deko('rohr',a+4);deko('wuchs',a+10)
   // hohe Mauer mit Tor unten
   tor(a+15,'t3',{hoch:9});g(10);ob('hebel',a+20,{id:'t3'});foe('welpe',a+19);foe('welpe',a+20);foe('reisser',a+22);foe('stachler',a+24);tx(a+9,'SEER','THE GATE ONLY OPENS FROM INSIDE. FLY OVER THE WALL.')}
  foe('wuehler',c-3);tx(c-9,'SEER','THE FLOOR IS MOVING. SOMETHING IS DIGGING TOWARDS US. WATCH THE DIRT!');sp(c-2,[['sichler','L',0],['welpe','L',.5],['welpe','L',.7],['sichler','R',.3]]);g(8);tx(c-6,'SEER','SCYTHE HOUNDS! THEY LEAP RIGHT OVER YOU. CATCH THEM IN THE AIR!');
@@ -65,7 +65,7 @@ function buildLevel(){
  {const a=c;tx(a-5,'SEER','ACID. THERE IS A DRAIN VALVE UP THERE.');for(let i=0;i<14;i++,c++)for(let y=r+1;y<H;y++)setT(c,y,1);G.zones.push({x0:px(a),x1:px(a+14),y:Y()+T,h:14,k:'saeure',on:true,id:'s1',fl:1});plat(a+3,a+5,3);plat(a+9,a+11,5);plat(a+5,a+7,8);ob('ventil',a+6,{id:'s1',y:Y()-8*T,h:26});foe('schwinge',a+6,5);foe('schwinge',a+10,8);g(8);foe('wuehler',a+17);foe('stachler',a+19);foe('speier',a+21);deko('rohr',a+16)}
  g(4);cp(c-2);
  // Lastenaufzug mit Fernhebel
- {const a=c;g(6);tx(a,'ORDERS','THE LEVER FOR THIS LIFT IS AT THE TOP. LEAVE THE SEER ON IT WITH Q AND FLY AHEAD.');for(let i=0;i<4;i++,c++)for(let y=r+1;y<H;y++)setT(c,y,1);G.lifts.push({x:px(a+8),y:Y(),w:64,y0:Y(),y1:Y()-9*T,mode:'hebel',id:'l2',cx:px(a+8)});back(a+4,a+11,20);foe('sichler',a+3);for(let x=a+2;x<=a+4;x++)setT(x,r-5,2);r-=9;g(12);ob('hebel',a+12,{id:'l2',mehr:1});foe('bollwerk',a+16);foe('schuetze',a+18);foe('schuetze',a+20);sp(a+11,[['schwinge','L',.4],['schwinge','R',.8]])}
+ {const a=c;g(6);tx(a,'ORDERS','THE LEVER FOR THIS LIFT IS AT THE TOP. LEAVE THE SEER ON IT WITH '+tt('Q','WAIT')+' AND FLY AHEAD.');for(let i=0;i<4;i++,c++)for(let y=r+1;y<H;y++)setT(c,y,1);G.lifts.push({x:px(a+8),y:Y(),w:64,y0:Y(),y1:Y()-9*T,mode:'hebel',id:'l2',cx:px(a+8)});back(a+4,a+11,20);foe('sichler',a+3);for(let x=a+2;x<=a+4;x++)setT(x,r-5,2);r-=9;g(12);ob('hebel',a+12,{id:'l2',mehr:1});foe('bollwerk',a+16);foe('schuetze',a+18);foe('schuetze',a+20);sp(a+11,[['schwinge','L',.4],['schwinge','R',.8]])}
  it('schwer',c-1);tx(c-4,'ORDERS','THE HEAVY NAILER. IT SLOWS YOU WHILE FIRING, BUT NOTHING STAYS STANDING.');g(6);
  // Siegeltor: Seherin arbeitet, Ritter hält die Stellung
  {const a=c;g(32);back(a+6,a+34,17);tor(a+30,'sg');ob('siegel',a+26,{id:'sg',w:30,h:10,need:30,p:0});tx(a+12,'SEER','A SEALED GATE. I CAN BREAK IT, BUT I NEED TIME ON THE RUNE. KEEP THEM OFF ME!');plat(a+9,a+13,4);plat(a+18,a+22,5);deko('statue',a+4);deko('saeule',a+15);deko('saeule',a+24);foe('symbiont',a+15);tx(a+3,'SEER','A PALE STALKER! IT CHARGES IN A STRAIGHT LINE. DODGE, AND IT CRASHES INTO THE WALL.');foe('huene',a+20);foe('speier',a+21,5);it('munition',a+11,4.2);it('serum',a+20,5.2)}
@@ -116,8 +116,8 @@ function spawnSide(t,sd){const p=G.p,fly=FOE[t].fly,x0=sd==='L'?G.cam.x-26:G.cam
 function pickup(k){const p=G.p;if(k==='serum'){if(p.ser>=3&&p.hp>=p.max)return false;if(p.ser<3)p.ser++;else p.hp=Math.min(p.max,p.hp+55);SND.play('item');pop(p.x,p.y-60,'GENE VIAL','#ff7a90');return true}
  if(k==='munition'){const w=WO.filter(w=>WAF[w].max&&p.have[w]);if(w.length&&w.every(q=>p.am[q]>=ammoMax(q)))return false;for(const q of w)p.am[q]=Math.min(ammoMax(q),p.am[q]+Math.ceil(ammoMax(q)*.3));SND.play('item');pop(p.x,p.y-60,'AMMO','#c9d08a');return true}
  if(k==='turbine'){p.pack=true;p.fuel=1;SND.play('waffe');G.ban={a:'JUMP TURBINES',b:'JUMP IN MID-AIR, HOLD TO FLY',l:4};return true}
- if(WAF[k]){p.have[k]=1;p.am[k]=ammoMax(k);setWp(p,k);SND.play('waffe');G.ban={a:WAF[k].n,b:'SWITCH WITH R OR THE MOUSE WHEEL',l:3};return true}
- if(NAH[k]){p.klingen[k]=1;p.nah=k;SND.play('waffe');G.ban={a:NAH[k].n,b:p.klingen.saege&&p.klingen.blitz?'X SWAPS BLADES':'RIGHT MOUSE OR K',l:3};return true}return true}
+ if(WAF[k]){p.have[k]=1;p.am[k]=ammoMax(k);setWp(p,k);SND.play('waffe');G.ban={a:WAF[k].n,b:tt('SWITCH WITH R OR THE MOUSE WHEEL','THE GUN BUTTON SWITCHES WEAPONS'),l:3};return true}
+ if(NAH[k]){p.klingen[k]=1;p.nah=k;SND.play('waffe');G.ban={a:NAH[k].n,b:p.klingen.saege&&p.klingen.blitz?tt('X SWAPS BLADES','THE BLADE BUTTON SWAPS BLADES'):tt('RIGHT MOUSE OR K','STRIKE BUTTON'),l:3};return true}return true}
 // ----- Zeichnen der Welt -----
 function drawWorld(g,cx,cy){const vis=(x,m=120)=>x>cx-m&&x<cx+VW+m;
  for(const d of G.deko)if(vis(d.x)){spr(g,d.s,d.f,d.x-cx,d.y-cy,false);if(d.s==='laterne')light(d.x+8,d.y-56,80,'#ffb45a',.75+.1*Math.sin(G.t*9+d.x));if(d.s==='kerzen')light(d.x,d.y-16,46,'#ffb45a',.6+.12*Math.sin(G.t*11+d.x));if(d.s==='wuchs')light(d.x,d.y-24,50,'#ffb443',.35)}
